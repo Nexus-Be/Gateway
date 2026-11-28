@@ -40,7 +40,7 @@ description: Add or change a Gateway route in the Nexus YARP gateway (port 8080)
 - [ ] Run GitNexus impact for every symbol or configuration key to change and record the risk.
 - [ ] Confirm the downstream service, cluster, port, public path, and auth policy.
 - [ ] Confirm whether the route is public, admin, or sensitive (auth, OTP).
-- [ ] Create `.agents/plan/PLAN-YYYYMMDD-HHMM-<NAME>.md`.
+- [ ] Create `.agents/plans/YYYY-MM-DD_HHmm-plan-<slug>.md`.
 - [ ] Stop and ask if the route contract is ambiguous.
 
 ### 1. Contract
