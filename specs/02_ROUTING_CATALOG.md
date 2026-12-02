@@ -50,7 +50,8 @@ One route per public resource prefix. Every route uses a `{**catch-all}` pattern
 | `carts-route` | `/api/v1/carts/{**catch-all}` | `commerce-cluster` | `GET /api/v1/carts/me`, `GET /api/v1/carts/active` |
 | `orders-route` | `/api/v1/orders/{**catch-all}` | `commerce-cluster` | `GET /api/v1/orders/{id}`, `GET /api/v1/orders/buyer/{buyerId}` |
 | `checkouts-route` | `/api/v1/checkouts/{**catch-all}` | `commerce-cluster` | `POST /api/v1/checkouts/quote` |
-| `sub-orders-route` | `/api/v1/sub-orders/{**catch-all}` | `commerce-cluster` | `GET /api/v1/sub-orders/{subOrderId}`, `POST .../refund` |
+| `sub-orders-route` | `/api/v1/sub-orders/{**catch-all}` | `commerce-cluster` | `GET /api/v1/sub-orders/{subOrderId}`, `POST .../cancel`, `POST .../refund` |
+| `admin-commerce-suborders-route` | `/api/v1/admin/sub-orders/{**catch-all}` | `commerce-cluster` | `GET /api/v1/admin/sub-orders/revenue-summary` (settled seller wallet amounts and platform voucher usage), `GET /api/v1/admin/sub-orders/shipping-expenses` (courier fees and unsettled prepaid allocations) |
 | `logs-route` | `/api/v1/logs/{**catch-all}` | `log-cluster` | `GET /api/v1/logs`, `GET /api/v1/logs/event-types` |
 | `auctions-route` | `/api/v1/auctions/{**catch-all}` | `auction-cluster` | `GET /api/v1/auctions`, `GET /api/v1/auctions/{id}/bids` |
 | `warehouses-route` | `/api/v1/warehouses/{**catch-all}` | `fulfillment-cluster` | `GET /api/v1/warehouses`, `GET /api/v1/warehouses/{id}` |
@@ -62,7 +63,7 @@ One route per public resource prefix. Every route uses a `{**catch-all}` pattern
 | `admin-notifications-route` | `/api/v1/admin/notifications/{**catch-all}` | `notification-cluster` | `GET /api/v1/admin/notifications` |
 | `admin-notifications-health-route` | `/api/v1/admin/health/{**catch-all}` | `notification-cluster` | `GET /api/v1/admin/health/broker` |
 | `wallets-route` | `/api/v1/wallets/{**catch-all}` | `wallet-cluster` | `GET /api/v1/wallets/me`, `POST /api/v1/wallets/transfers` |
-| `admin-wallets-route` | `/api/v1/admin/wallets/{**catch-all}` | `wallet-cluster` | `PATCH /api/v1/admin/wallets/withdrawals/{id}` |
+| `admin-wallets-route` | `/api/v1/admin/wallets/{**catch-all}` | `wallet-cluster` | `PATCH /api/v1/admin/wallets/withdrawals/{id}`, `GET /api/v1/admin/wallets/ledger/cash-flow` (includes signed net platform revenue) |
 | `refunds-route` | `/api/v1/refunds/{**catch-all}` | `commerce-cluster` | `GET /api/v1/refunds`, `GET /api/v1/refunds/{id}` |
 | `admin-auction-reports-route` | `/api/v1/admin/auction-reports/{**catch-all}` | `auction-cluster` | `GET /api/v1/admin/auction-reports` |
 | `healthcheck-route` | `/api/v1/healthcheck/{**catch-all}` | `checkheal-cluster` | `GET /api/v1/healthcheck/status`, `GET /api/v1/healthcheck/services` |
@@ -79,3 +80,5 @@ One route per public resource prefix. Every route uses a `{**catch-all}` pattern
 5. **Internal APIs never appear here.** No YARP route targets `/internal/`. External calls to `/api/v1/notifications/email/**` are blocked at Gateway with 403 Forbidden.
 6. **Gateway-local `/health`.** `Program.cs` maps its own `GET /health` endpoint, which takes precedence over `health-route`. Only the deeper probes proxy to CheckHeal.
 7. **Webhook envelope bypass.** Third-party webhooks requiring flat responses (e.g. `/api/v1/wallets/vnpay/ipn`, `/api/v1/webhooks/ghn`) bypass `ResponseEnvelopeMiddleware` to return the downstream provider's native payload directly.
+
+Commerce receives the optional `paymentMethod` query parameter on the auction-order payment route. The existing proxy carries the Stripe checkout URL.
