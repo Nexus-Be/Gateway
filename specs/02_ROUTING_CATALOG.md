@@ -51,7 +51,7 @@ One route per public resource prefix. Every route uses a `{**catch-all}` pattern
 | `orders-route` | `/api/v1/orders/{**catch-all}` | `commerce-cluster` | `GET /api/v1/orders/{id}`, `GET /api/v1/orders/buyer/{buyerId}` |
 | `checkouts-route` | `/api/v1/checkouts/{**catch-all}` | `commerce-cluster` | `POST /api/v1/checkouts/quote` |
 | `sub-orders-route` | `/api/v1/sub-orders/{**catch-all}` | `commerce-cluster` | `GET /api/v1/sub-orders/{subOrderId}`, `POST .../cancel`, `POST .../refund` |
-| `admin-commerce-suborders-route` | `/api/v1/admin/sub-orders/{**catch-all}` | `commerce-cluster` | `GET /api/v1/admin/sub-orders/revenue-summary` (settled seller wallet amounts and platform voucher usage), `GET /api/v1/admin/sub-orders/shipping-expenses` (courier fees and unsettled prepaid allocations) |
+| `admin-commerce-suborders-route` | `/api/v1/admin/sub-orders/{**catch-all}` | `commerce-cluster` | `GET /api/v1/admin/sub-orders/revenue-summary` (settled seller wallet amounts and platform voucher usage), `GET /api/v1/admin/sub-orders/shipping-expenses` (courier fees and unsettled prepaid allocations), `GET /api/v1/admin/sub-orders/auction-orders` (auction orders for Admin) |
 | `logs-route` | `/api/v1/logs/{**catch-all}` | `log-cluster` | `GET /api/v1/logs`, `GET /api/v1/logs/event-types` |
 | `auctions-route` | `/api/v1/auctions/{**catch-all}` | `auction-cluster` | `GET /api/v1/auctions`, `GET /api/v1/auctions/{id}/bids` |
 | `notification-hub-route` | `/hubs/notifications/{**catch-all}` | `notification-cluster` | SignalR theo tài khoản có JWT |
